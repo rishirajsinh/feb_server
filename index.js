@@ -7,8 +7,6 @@ const users = [
   { id: 2, name: "Priyesha", role: "mentor" }
 ];
 
-
-
 app.get("/", (req, res) => {
   res.send("Express server is running");
 });
@@ -17,16 +15,16 @@ app.get("/users", (req, res) => {
   res.status(200).json(users);
 });
 
-app.get("user/test/:user_id",(req,req)=>{
-    console.log(req.params);
-    res.status(200).json(users);
-})
+// FIXED ROUTE ✅
+app.get("/user/test/:user_id", (req, res) => {
+  console.log(req.params);
+  res.status(200).json(users);
+});
 
-app.get("/users/three",(req,res)=>{
-    console.log(req.params);
-    console.log("SECOND CODE");
-    res.status(200).json(users);
-})
+app.get("/users/three", (req, res) => {
+  console.log("SECOND CODE");
+  res.status(200).json(users);
+});
 
 app.get("/users/:id", (req, res) => {
   const userId = Number(req.params.id);
@@ -39,6 +37,8 @@ app.get("/users/:id", (req, res) => {
   res.status(200).json(user);
 });
 
-app.listen(3000, () => {
-  console.log("Server started on port 3000");
+// IMPORTANT FOR RENDER ✅
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log(`Server started on port ${PORT}`);
 });
